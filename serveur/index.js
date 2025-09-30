@@ -8,10 +8,8 @@ require("dotenv").config();
 app.use(cors())
 
 // ROUTES 
-
-const notificationRouter = require("./router/notificationRouter.js");
-
-app.use(notificationRouter);
+const apiRouter = require("./router/router.js");
+app.use("/api/v1", apiRouter);
 
 
 // SWAGGER ?
