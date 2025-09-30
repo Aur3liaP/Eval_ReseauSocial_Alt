@@ -1,5 +1,5 @@
 const { body, validationResult } = require("express-validator");
-const Notifications = require("../models/notification");
+const Notifications = require("../models/notificationRepository");
 
 const notificationValidator = [
   body("type")
