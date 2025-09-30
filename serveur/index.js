@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors")
 const app = express();
-const seed = require('./seed');
+const seed = require('./seed.js');
 app.use(express.json());
 require("dotenv").config();
 // const { swaggerUi, specs } = require('./config/swaggerConfig.js');
