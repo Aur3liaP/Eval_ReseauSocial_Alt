@@ -1,4 +1,5 @@
-const Event = require("../models/eventRsvpRepository");
+const EventRsvp = require("../models/eventRsvpRepository");
+const Event = require("../models/AbstractRepository")
 
 const addRsvp = async (req, res) => {
     try {
@@ -9,7 +10,7 @@ const addRsvp = async (req, res) => {
           return res.status(404).json({ error: "Event not found"});
         }
         
-        const rsvp = await EventRepository.addRsvp(eventId, req.body);
+        const rsvp = await EventRsvp.addRsvp(eventId, req.body);
         res.status(201).json(rsvp);
     } catch (error) {
         console.error("Error creating RSVP:", error);
@@ -26,7 +27,7 @@ const updateRsvp = async (req, res) => {
           return res.status(404).json({ error: "Event not found"});
         }
         
-        const rsvp = await EventRepository.updateRsvp(eventId, req.body);
+        const rsvp = await EventRsvp.updateRsvp(eventId, req.body);
         res.status(201).json(rsvp);
     } catch (error) {
         console.error("Error creating RSVP:", error);

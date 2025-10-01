@@ -31,7 +31,7 @@ const eventDetails = async (req, res) => {
 
 const addEvent = async (req, res) => {
   try {
-    const event = await EventRepository.create(req.body);
+    const event = await Event.create(req.body);
 
     res.status(201).json(event);
 
