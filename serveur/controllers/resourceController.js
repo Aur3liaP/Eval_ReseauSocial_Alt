@@ -1,4 +1,5 @@
 const Resource = require("../models/resourceRepository.js");
+const ResourceAccess = require("../models/resourceAccessRepository.js");
 
 const allResources = async (req, res) => {
     try {
@@ -86,16 +87,25 @@ const downloadResource = async (req, res) => {
    }
 }
 
-const uptdateAccessResource = async (req, res) => {
+const accessResource = async (req, res) => {
     try {
+        const { id } = req.params;
+        const { user_id, access_type, expires_at } = req.body;
 
+        const existingAccess = await ResourceAccess.findByResourceAndUser(id, user_id);
+        if (!existingAccess) {
+              return res.status(404).json({ error: "Resource or User not found"});
+            }
+        
+            const updatedAccessResource = await ResourceAccess.create(id, user_id, access_type, expires_at);
+            res.status(200).json(updatedAccessResource);
    } catch (error) {
-        console.error("Error download resource :", error);
+        console.error("Error updating resource access :", error);
         res.status(500).json({ error: "Server error"});
    }
 }
 
 
 module.exports = {
-    allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,uptdateAccessResource
+    allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,accessResource
 }

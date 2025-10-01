@@ -1,7 +1,7 @@
 const express = require("express");
-const {allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,uptdateAccessResource } = require("../controllers/resourceController.js");
-const resourceValidator = require("../validators/resourceValidator.js");
-const resourceAccessValidator = require("../validators/resourceAccessValidator.js");
+const {allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,accessResource } = require("../controllers/resourceController.js");
+const resourceValidator = require("../middleware/resourceValidator.js");
+const resourceAccessValidator = require("../middleware/resourceAccessValidator.js");
 const resourceRouter = express.Router();
 
 resourceRouter.get("/", allResources);
@@ -11,6 +11,6 @@ resourceRouter.put("/:id", resourceValidator, updateResource);
 resourceRouter.delete("/:id", deleteResource);
 
 resourceRouter.get("/:id/download", downloadResource);
-resourceRouter.post("/:id/access", resourceAccessValidator, uptdateAccessResource);
+resourceRouter.post("/:id/access", resourceAccessValidator, accessResource);
 
 module.exports = resourceRouter;
