@@ -1,20 +1,18 @@
 const express = require("express");
-const cors = require("cors")
+const cors = require("cors");
 const app = express();
-const seed = require('./seed.js');
+const seed = require("./seed.js");
 app.use(express.json());
 require("dotenv").config();
 // const { swaggerUi, specs } = require('./config/swaggerConfig.js');
-app.use(cors())
+app.use(cors());
 
-// ROUTES 
-const apiRouter = require("./router/router.js");
+// ROUTES
+const apiRouter = require("./src/router/router.js");
 app.use("/api/v1", apiRouter);
-
 
 // SWAGGER ?
 // app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
-
 
 // Lancement serveur
 const PORT = process.env.PORT || 3000;
@@ -23,7 +21,7 @@ app.listen(PORT, () => {
 });
 
 app.use((req, res) => {
-  res.status(404).json({ message: "Route non définit" })
-})
+  res.status(404).json({ message: "Route non définit" });
+});
 
-seed().catch(err => console.error('Erreur seed SQL :', err));
+seed().catch((err) => console.error("Erreur seed SQL :", err));

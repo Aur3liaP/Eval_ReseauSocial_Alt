@@ -46,7 +46,9 @@ const eventValidator = [
   body("max_participants")
     .optional()
     .isInt({ min: 1 })
-    .withMessage("Le nombre maximum de participants doit être un entier positif"),
+    .withMessage(
+      "Le nombre maximum de participants doit être un entier positif"
+    ),
 
   body("status")
     .notEmpty()

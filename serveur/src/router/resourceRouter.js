@@ -1,5 +1,13 @@
 const express = require("express");
-const {allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,accessResource } = require("../controllers/resourceController.js");
+const {
+  allResources,
+  resourceDetails,
+  addResource,
+  updateResource,
+  deleteResource,
+  downloadResource,
+  accessResource,
+} = require("../controllers/resourceController.js");
 const resourceValidator = require("../middleware/resourceValidator.js");
 const resourceAccessValidator = require("../middleware/resourceAccessValidator.js");
 const resourceRouter = express.Router();

@@ -1,30 +1,33 @@
 const AbstractRepository = require("./AbstractRepository.js");
 
-class Resource extends AbstractRepository {
+class Event extends AbstractRepository {
   constructor() {
-    super({ table: "SharedResources" });
+    super({ table: "events" });
   }
 
   async findAll() {
     const [rows] = await this.database.query(`SELECT * FROM ${this.table}`);
-    return rows
+    return rows;
   }
 
   async create(data) {
     const [result] = await this.database.query(
-      `INSERT INTO ${this.table} (title, description, resource_type, path, mime_type, size, is_public, creator_id, parent_id, metadata)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO ${this.table} 
+      (title, description, start_date, end_date, location, location_type, 
+       max_participants, is_private, status, creator_id, group_id) 
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         data.title,
         data.description || null,
-        data.resource_type,
-        data.path,
-        data.mime_type,
-        data.size,
-        data.is_public,
+        data.start_date,
+        data.end_date,
+        data.location || null,
+        data.location_type,
+        data.max_participants || null,
+        data.is_private,
+        data.status,
         data.creator_id,
-        data.parent_id || null,
-        data.metadata ? JSON.stringify(data.metadata) : null,
+        data.group_id || null,
       ]
     );
 
@@ -40,7 +43,9 @@ class Resource extends AbstractRepository {
   }
 
   async update(id, updates) {
-    const fields = Object.keys(updates).map((key) => `${key} = ?`).join(", ");
+    const fields = Object.keys(updates)
+      .map((key) => `${key} = ?`)
+      .join(", ");
     const values = Object.values(updates);
 
     await this.database.query(
@@ -59,7 +64,6 @@ class Resource extends AbstractRepository {
 
     return rows;
   }
+}
 
-  }
-
-module.exports = new Resource();
+module.exports = new Event();
