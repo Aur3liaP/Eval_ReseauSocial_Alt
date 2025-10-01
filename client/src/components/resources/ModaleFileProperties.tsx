@@ -1,14 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { Resource } from "../../models/ResourceModel";
 
-export default function ModaleFileProperties() {
-  const [visibility, setVisibility] = useState<"private" | "public">("private");
+interface ModaleFilePropertiesProps {
+  resource: Resource;
+  onClose: () => void;
+  // onSave: (updatedResource: Resource) => void;
+}
+
+export default function ModaleFileProperties({ resource, onClose }: ModaleFilePropertiesProps) {
+  const [visibility, setVisibility] = useState<"private" | "public">(resource.is_public === 1 ? "public" : "private");
+  // Ici on peut récupérer le creator_id mais après pour avoir le normalizeModuleId...
+  const [author, setAuthor] = useState(resource.creator_id.toString());
+  const [description, setDescription] = useState(resource.description);
+
+  useEffect(() => {
+    setVisibility(resource.is_public === 1 ? "public" : "private");
+    setDescription(resource.description);
+    setAuthor(resource.creator_id.toString());
+  }, [resource]);
+
+  console.log(resource); 
+
+  const saveProperties = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Saving changes:", {
+      id: resource.id,
+      author,
+      description,
+      is_public: visibility === "public" ? 1 : 0,
+    });
+    // TODO : envoyer au back
+    onClose();
+  };
 
   return (
     <>
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-99">
         <div className="bg-white rounded-lg p-6 w-96">
           <h3 className="text-lg font-semibold mb-4">File Properties</h3>
-          <div className="space-y-4">
+          <form onSubmit={saveProperties} className="space-y-4">
 
             <div>
               <label className="block text-sm font-medium text-gray-700">
@@ -16,6 +46,7 @@ export default function ModaleFileProperties() {
               </label>
               <div className="mt-2 space-x-4">
                 <button
+                  type="button"
                   onClick={() => setVisibility("private")}
                   className={`px-3 py-2 rounded ${
                     visibility === "private"
@@ -26,7 +57,8 @@ export default function ModaleFileProperties() {
                   Private
                 </button>
                 <button
-                  onClick={() => setVisibility("private")}
+                type="button"
+                  onClick={() => setVisibility("public")}
                   className={`px-3 py-2 rounded ${
                     visibility === "public"
                       ? "bg-blue-100 text-blue-800"
@@ -40,32 +72,40 @@ export default function ModaleFileProperties() {
 
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
                 Description
               </label>
-              <textarea className="mt-1 w-full px-3 py-2 border rounded">
-                Main document
-              </textarea>
+              <textarea
+                id="description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={3}
+                className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label htmlFor="author" className="block text-sm font-medium text-gray-700">
                 Author
               </label>
               <input
+                id="author"
+                value={author}
+                onChange={(e) => setAuthor(e.target.value)}
                 type="text"
+                //en readOnly en attendant de trouver pour le nom de l'auteur
+                readOnly
                 className="mt-1 w-full px-3 py-2 border rounded"
-                value="Alice Johnson"
               />
             </div>
-          </div>
-          <div className="mt-6 flex justify-end space-x-3">
-            <button className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">
-              Cancel
-            </button>
-            <button className="px-4 py-2 text-sm text-white bg-blue-600 rounded hover:bg-blue-700">
-              Save Changes
-            </button>
-          </div>
+            <div className="mt-6 flex justify-end space-x-3">
+              <button onClick={onClose} type="button" className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">
+                Cancel
+              </button>
+              <button type="submit" className="px-4 py-2 text-sm text-white bg-blue-600 rounded hover:bg-blue-700">
+                Save Changes
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </>

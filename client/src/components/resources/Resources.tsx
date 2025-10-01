@@ -3,9 +3,9 @@ import { mockResources } from "../../lib/mockResources";
 import { useEffect, useRef, useState } from "react";
 import ArrowResourceSVG from "../../assets/svg/ArrowSVG";
 import PublicResourceSVG from "../../assets/svg/PublicResourceSVG copy";
-import PrivateResourceSVG from "../../assets/svg/privateResourceSVG";
-import FolderResourceSVG from "../../assets/svg/privateResourceSVG";
-import FileResourceSVG from "../../assets/svg/privateResourceSVG";
+import PrivateResourceSVG from "../../assets/svg/PrivateResourceSVG";
+import FolderResourceSVG from "../../assets/svg/FolderResourceSVG";
+import FileResourceSVG from "../../assets/svg/FileResourceSVG";
 import BackArrowSVG from "../../assets/svg/BackArrowSVG";
 import AddResourceSVG from "../../assets/svg/AddResourceSVG";
 import ModaleCreateNewResource from "./ModaleCreateNewResource";
@@ -70,6 +70,7 @@ function Resources() {
   }, [showSettingsMenu]);
 
   return (
+    <>
     <div className="flex gap-6">
 
       {/* --Sidebar-- */}
@@ -227,6 +228,8 @@ function Resources() {
         </div>
 
       </div>
+    </div>
+    
       {/* Modales */}
       {showCreateModal && (
         <ModaleCreateNewResource onClose={() => setShowCreateModal(false)} />
@@ -237,7 +240,8 @@ function Resources() {
           onClose={() => setShowPropertiesModal(false)}
         />
       )}
-    </div>
+
+    </>
   )
 }
 
