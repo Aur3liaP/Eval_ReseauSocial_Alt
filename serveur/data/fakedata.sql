@@ -72,7 +72,8 @@ INSERT INTO EventRSVPs (status, response_date, event_id, user_id) VALUES
 -- --------------------------
 INSERT INTO SharedResources (title, description, resource_type, path, mime_type, size, creator_id) VALUES
 ('Doc technique', 'Documentation technique pour projet', 'PDF', '/docs/tech.pdf', 'application/pdf', 1024, 1),
-('Image groupe', 'Logo du groupe', 'IMAGE', '/images/logo.png', 'image/png', 512, 2);
+('Image groupe', 'Logo du groupe', 'IMAGE', '/images/logo.png', 'image/png', 512, 2),
+('Image chat', 'le + beau chat', 'IMAGE', '/images/le+beauchat.png', 'image/png', 1570, 2);
 
 -- --------------------------
 -- ResourceAccess

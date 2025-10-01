@@ -16,9 +16,9 @@ async findByResourceAndUser(resourceId, userId) {
 
 async create (data) {
     const [result] = await this.database.query(
-      `INSERT INTO ${this.table} (resource_id, user_id, access_type, expires_at, granted_by_id )
-       VALUES (?, ?, ?, ?, ?)`,
-      [data.id, data.user_id, data.access_type, data.expires_at, data.granted_by_id]
+    `INSERT INTO ${this.table} (resource_id, user_id, access_type, expires_at, granted_by_id, granted_at)
+    VALUES (?, ?, ?, ?, ?, ?)`,
+    [data.resource_id, data.user_id, data.access_type, data.expires_at, data.granted_by_id, data.granted_at]
     );
 
     return { result };

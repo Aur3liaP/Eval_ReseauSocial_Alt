@@ -88,8 +88,22 @@ const downloadResource = async (req, res) => {
             return res.status(404).json({ error: "Resource not found" });
         }
 
-        const filePath = path.join(__dirname, '..', '..', 'storage', resource.path);
-        const fileName = resource.title + path.extname(resource.path);
+        const storageRoot = path.resolve(__dirname, '..', '..', 'serveur', 'storage');
+        const relativePath = resource.path.startsWith('/')
+        ? resource.path.slice(1)
+        : resource.path;
+
+        const fileName = resource.title.replace(/[^a-z0-9_\-\.]/gi, '_') + path.extname(resource.path);
+
+        const filePath = path.resolve(storageRoot, relativePath);
+
+        if (!filePath.startsWith(storageRoot)) {
+        return res.status(400).json({ error: "Invalid file path" });
+}
+
+        if (!filePath.startsWith(storageRoot)) {
+            return res.status(400).json({ error: "Invalid file path" });
+        }
 
         res.download(filePath, fileName, (err) => {
             if (err) {
@@ -112,7 +126,8 @@ const accessResource = async (req, res) => {
         const { id: resource_id } = req.params;
         const { user_id, access_type, expires_at, granted_by_id } = req.body;
 
-        const updatedAccessResource = await ResourceAccess.create(resource_id, user_id, access_type, expires_at, granted_by_id);
+        const data = { resource_id, user_id, access_type, expires_at, granted_by_id, granted_at: new Date()};
+        const updatedAccessResource = await ResourceAccess.create(data);
         res.status(200).json(updatedAccessResource);
    } catch (error) {
         console.error("Error updating resource access :", error);
