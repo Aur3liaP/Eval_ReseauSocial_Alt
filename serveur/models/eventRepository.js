@@ -6,8 +6,8 @@ class Event extends AbstractRepository {
   }
 
   async findAll() {
-    const [result] = `SELECT * FROM ${this.table}`;
-    return result;
+    const [rows] = await this.database.query(`SELECT * FROM ${this.table}`);
+    return rows
   }
 
   async create(data) {

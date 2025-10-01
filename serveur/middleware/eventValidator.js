@@ -40,7 +40,7 @@ const eventValidator = [
 
   body("location_type")
     .optional()
-    .isIn(["PHYSICAL", "ONLINE"])
+    .isIn(["PHYSICAL", "ONLINE", "HYBRID"])
     .withMessage("Type d'emplacement invalide"),
 
   body("max_participants")

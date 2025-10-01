@@ -23,13 +23,13 @@ class Event extends AbstractRepository {
       return rows[0];
     }
 
-    async update(id, updates) {
+    async update(id, eventId, updates) {
       const fields = Object.keys(updates).map((key) => `${key} = ?`).join(", ");
       const values = Object.values(updates);
 
       await this.database.query(
-        `UPDATE ${this.table} SET ${fields}, updated_at = NOW() WHERE id = ?`,
-        [...values, id]
+        `UPDATE ${this.table} SET ${fields}, event_id = ?, updated_at = NOW() WHERE id = ?`,
+        [...values, eventId, id]
       );
 
       return this.findById(id);
@@ -40,7 +40,6 @@ class Event extends AbstractRepository {
         [id]);
       return rows;
     }
-
 
   }
 
