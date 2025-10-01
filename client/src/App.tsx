@@ -6,7 +6,7 @@ import Resources from "./components/resources/Resources";
 import Notifications from "./components/notifications/Notifications";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<"events" | "resources" | "notifications">("events");
+  const [activeTab, setActiveTab] = useState<"events" | "resources" | "notifications">("resources");
 
   return (
     <div className='min-h-screen bg-gray-50'>
