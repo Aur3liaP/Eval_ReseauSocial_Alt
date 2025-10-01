@@ -16,7 +16,7 @@ const resourceValidator = [
   body("resource_type")
     .notEmpty()
     .withMessage("Le type de ressource est obligatoire")
-    .isIn(["PDF", "IMAGE", "VIDEO", "DOCUMENT"])
+    .isIn(["PDF", "IMAGE", "VIDEO", "DOCUMENT", "FOLDER"])
     .withMessage("Type de ressource invalide"),
 
   body("path")

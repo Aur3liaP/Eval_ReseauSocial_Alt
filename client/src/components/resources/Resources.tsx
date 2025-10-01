@@ -1,4 +1,5 @@
 
+
 function Resources() {
 
 
@@ -6,12 +7,14 @@ function Resources() {
     <div className="flex gap-6">
       <div className="w-64 bg-white rounded-lg shadow">
         <div className="p-4 border-b border-gray-200">
+          {/* Ouvre ModaleCreateNewResource */}
           <button className="flex items-center justify-center w-full text-sm gap-2 px-4 py-2 font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-plus w-4 h-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
             New Resource
           </button>
         </div>
         <div className="p-2 border-b border-gray-200">
+          {/* Si on est rentré dans un dossier, dégrise, est cliquable et reviens au dossier parent */}
           <button className="flex items-center gap-2 w-full px-3 py-2 rounded text-gray-400 !cursor-not-allowed">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
             <p>Back</p>
