@@ -3,7 +3,7 @@ import type { Resource } from "../models/ResourceModel";
 export const mockResources: Resource[] = [
   {
     id: 1,
-    title: "Doc technique",
+    title: "Doc_technique.pdf",
     description: "Documentation technique pour projet",
     resource_type: "PDF",
     path: "/docs/tech.pdf",
@@ -18,7 +18,7 @@ export const mockResources: Resource[] = [
   },
   {
     id: 2,
-    title: "Dossier images",
+    title: "Images",
     description: "Un dossier contenant des images",
     resource_type: "FOLDER",
     path: "",
@@ -33,7 +33,7 @@ export const mockResources: Resource[] = [
   },
   {
     id: 3,
-    title: "Image chat",
+    title: "Image_chat.png",
     description: "le + beau chat",
     resource_type: "IMAGE",
     path: "/images/le+beauchat.png",

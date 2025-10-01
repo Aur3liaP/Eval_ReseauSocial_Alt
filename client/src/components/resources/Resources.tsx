@@ -12,13 +12,19 @@ import ModaleCreateNewResource from "./ModaleCreateNewResource";
 import ModaleFileProperties from "./ModaleFileProperties";
 
 function Resources() {
+  // Affichages ressources
   const [resources, setResources] = useState<Resource[]>(mockResources);
   const [currentFolder, setCurrentFolder] = useState<number | null>(null);
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
+  // Settings
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
+  const settingsMenuRef = useRef<HTMLDivElement>(null)
+  // Modales
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showPropertiesModal, setShowPropertiesModal] = useState(false);
-  const settingsMenuRef = useRef<HTMLDivElement>(null)
+  // Renommer le titre via settings
+  const [editingResourceId, setEditingResourceId] = useState<number | null>(null);
+  const [editingTitle, setEditingTitle] = useState("");
 
 
   const visibleResources = resources.filter(r => r.parent_id === currentFolder);
@@ -50,24 +56,47 @@ function Resources() {
     setSelectedResource(resource);
     setShowSettingsMenu(prev => !prev);
   };
+
+  // Renommer titre
+
+  const startRenaming = (resource: Resource) => {
+    setEditingResourceId(resource.id);
+    setEditingTitle(resource.title);
+    setShowSettingsMenu(false);
+  };
+
+  const saveRename = (resourceId: number) => {
+    if (editingTitle.trim()) {
+      setResources(prev =>
+        prev.map(r => r.id === resourceId ? { ...r, title: editingTitle.trim() } : r)
+      );
+    }
+    setEditingResourceId(null);
+    setEditingTitle("");
+  };
+
+  const cancelRename = () => {
+    setEditingResourceId(null);
+    setEditingTitle("");
+  };
   
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        settingsMenuRef.current &&
-        !settingsMenuRef.current.contains(event.target as Node) &&
-        showSettingsMenu
-      ) {
-        setShowSettingsMenu(false);
-      }
-    };
+  // useEffect(() => {
+  //   const handleClickOutside = (event: MouseEvent) => {
+  //     if (
+  //       settingsMenuRef.current &&
+  //       !settingsMenuRef.current.contains(event.target as Node) &&
+  //       showSettingsMenu
+  //     ) {
+  //       setShowSettingsMenu(false);
+  //     }
+  //   };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [showSettingsMenu]);
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener("mousedown", handleClickOutside);
+  //   };
+  // }, [showSettingsMenu]);
 
   return (
     <>
@@ -162,6 +191,8 @@ function Resources() {
           </div>
         </div>
 
+        {/* --Content-- */}
+
         <div className="divide-y divide-gray-200">
           {visibleResources.map((res) => (
             <div
@@ -171,8 +202,22 @@ function Resources() {
               <div className="flex items-center gap-3">
                 <FileResourceSVG/>
                 <div>
-                  {/* TODO :Devient un form quand on clique sur rename dans settings */}
-                  <p className="text-sm font-medium text-gray-700">{res.title}</p>
+                  {editingResourceId === res.id ? (
+                    <input
+                      type="text"
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      onBlur={() => saveRename(res.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") saveRename(res.id);
+                        if (e.key === "Escape") cancelRename();
+                      }}
+                      autoFocus
+                      className="text-sm font-medium text-gray-700 px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  ) : (
+                    <p className="text-sm font-medium text-gray-700">{res.title}</p>
+                  )}
                   <p className="text-xs text-gray-500">
                     Modified {new Date(res.updated_at).toLocaleDateString()}
                   </p>
@@ -205,7 +250,7 @@ function Resources() {
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-download w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
                   Download
                 </button>
-                <button className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2">
+                <button onClick={() => startRenaming(res)} className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-square-pen w-4 h-4"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"></path></svg>
                   Rename
                 </button>
@@ -229,7 +274,7 @@ function Resources() {
 
       </div>
     </div>
-    
+
       {/* Modales */}
       {showCreateModal && (
         <ModaleCreateNewResource onClose={() => setShowCreateModal(false)} />
