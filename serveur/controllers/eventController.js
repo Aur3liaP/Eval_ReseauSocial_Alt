@@ -1,7 +1,15 @@
 const Event = require("../models/eventRepository.js");
 
 const allEvent = async (req, res) => {
+    try {
+    const events = await Event.findAll();
+    
+    res.status(200).json(events);
 
+    } catch (error) {
+        console.error("Error fetching event :", error);
+        res.status(500).json({ error: "Server error"});
+    }
 }
 
 const eventDetails = async (req, res) => {
@@ -68,40 +76,6 @@ const deleteEvent = async (req, res) => {
    }
 }
 
-const addRsvp = async (req, res) => {
-    try {
-        const {eventId} = req.params;
-        const event = await Event.findById(eventId);
-        
-        if (!event) {
-          return res.status(404).json({ error: "Event not found"});
-        }
-        
-        const rsvp = await EventRepository.addRsvp(eventId, req.body);
-        res.status(201).json(rsvp);
-    } catch (error) {
-        console.error("Error creating RSVP:", error);
-        res.status(500).json({ error: "Server error" });
-    }
-}
-
-const updateRsvp = async (req, res) => {
-    try {
-        const {eventId} = req.params;
-        const event = await Event.findById(eventId);
-        
-        if (!event) {
-          return res.status(404).json({ error: "Event not found"});
-        }
-        
-        const rsvp = await EventRepository.updateRsvp(eventId, req.body);
-        res.status(201).json(rsvp);
-    } catch (error) {
-        console.error("Error creating RSVP:", error);
-        res.status(500).json({ error: "Server error" });
-    }
-}
-
 module.exports = {
-    allEvent, eventDetails, addEvent, updateEvent, deleteEvent, addRsvp, updateRsvp
+    allEvent, eventDetails, addEvent, updateEvent, deleteEvent
 }

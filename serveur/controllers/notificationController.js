@@ -29,7 +29,7 @@ const allNotification = async (req, res) => {
         data: filteredNotifications
         });
     } catch (error) {
-        console.error("Error fetching notifications details:", error);
+        console.error("Error fetching notifications :", error);
         res.status(500).json({ error: "Server error"});
     }
 }
@@ -55,7 +55,7 @@ const addNotification = async (req, res) => {
     try {
         const {type, title, content, priority, recipient_id, sender_id, relation_id, action_url, metadata } = req.body;
         const metadatas = metadata ? JSON.stringify(metadata) : null
-        
+
         // Ici je fais en sorte que la date d'expiration se mette automatiquement pour ne pas alourdir la requête du front
         const expiresAt = new Date();
         expiresAt.setDate(expiresAt.getDate() + 90);

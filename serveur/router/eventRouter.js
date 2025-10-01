@@ -1,5 +1,6 @@
 const express = require("express")
-const {allEvent, eventDetails, addEvent, updateEvent, deleteEvent, addRsvp, updateRsvp} = require("../controllers/eventController.js");
+const {allEvent, eventDetails, addEvent, updateEvent, deleteEvent} = require("../controllers/eventController.js");
+const {addRsvp, updateRsvp} = require("../controllers/eventRsvpController.js");
 const eventValidator = require("../middleware/eventValidator");
 const eventRouter = express.Router()
 
