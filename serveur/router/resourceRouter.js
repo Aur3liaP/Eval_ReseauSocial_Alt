@@ -1,5 +1,5 @@
 const express = require("express");
-const {allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,accessResource } = require("../controllers/resourceController.js");
+const {allResources, resourceDetails, addResource, updateResource, deleteResource, downloadResource,uptdateAccessResource } = require("../controllers/resourceController.js");
 const resourceValidator = require("../validators/resourceValidator.js");
 const resourceRouter = express.Router();
 
@@ -10,6 +10,6 @@ resourceRouter.put("/:id", resourceValidator, updateResource);
 resourceRouter.delete("/:id", deleteResource);
 
 resourceRouter.get("/:id/download", downloadResource);
-resourceRouter.post("/:id/access", resourceValidator, accessResource);
+resourceRouter.post("/:id/access", resourceValidator, uptdateAccessResource);
 
 module.exports = resourceRouter;

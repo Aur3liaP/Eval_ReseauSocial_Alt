@@ -2,7 +2,7 @@ const AbstractRepository = require("./AbstractRepository.js");
 
 class Resource extends AbstractRepository {
   constructor() {
-    super({ table: "resources" });
+    super({ table: "SharedResources" });
   }
 
   async findAll() {

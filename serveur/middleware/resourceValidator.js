@@ -36,6 +36,11 @@ const resourceValidator = [
     .isInt({ min: 1 })
     .withMessage("La taille doit être un entier positif"),
 
+  body("is_public")
+    .notEmpty()
+    .isBoolean()
+    .withMessage("La visibilité (is_public) est obligatoire et doit être un booléen"),
+
   body("creator_id")
     .notEmpty()
     .isInt({ min: 1 })
@@ -45,6 +50,11 @@ const resourceValidator = [
     .optional()
     .isInt({ min: 1 })
     .withMessage("L'ID du parent doit être un entier positif"),
+
+  body("metadata")
+    .optional()
+    .isObject()
+    .withMessage("Les métadonnées doivent être un objet JSON valide"),
 
   (req, res, next) => {
     const errors = validationResult(req);
