@@ -53,9 +53,15 @@ const notificationDetails = async (req, res) => {
 
 const addNotification = async (req, res) => {
     try {
-        const {type, title, content, priority, recipient_id, sender_id, relation_id, expires_at, action_url, metadata } = req.body;
+        const {type, title, content, priority, recipient_id, sender_id, relation_id, action_url, metadata } = req.body;
         const metadatas = metadata ? JSON.stringify(metadata) : null
-        const datas = {type, title, content, priority, recipient_id, sender_id, relation_id, expires_at, action_url,
+        
+        // Ici je fais en sorte que la date d'expiration se mette automatiquement pour ne pas alourdir la requête du front
+        const expiresAt = new Date();
+        expiresAt.setDate(expiresAt.getDate() + 90);
+
+        const datas = {type, title, content, priority, recipient_id, sender_id, relation_id, action_url,
+            expires_at : expiresAt,
             metadata : metadatas }
         
         const newNotification = await Notification.create(datas)

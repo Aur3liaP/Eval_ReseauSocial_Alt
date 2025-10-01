@@ -6,7 +6,7 @@ class Notification extends AbstractRepository {
   }
 
   async findAll(filters = {}, limit = 10, offset = 0) {
-    let sql = `SELECT * FROM ${this.table}`;
+    let sql = `SELECT id, type, title, content, priority, \`read\`, created_at FROM ${this.table}`;
     const conditions = [];
     const values = [];
 
@@ -35,15 +35,41 @@ class Notification extends AbstractRepository {
   }
 
   async count(filters = {}) {
-    const [rows] = await this.database.query(
-      `SELECT COUNT(*) as count FROM ${this.table} WHERE \`read\` = 0`
-    );
+    let sql = `SELECT COUNT(*) as count FROM ${this.table}`;
+    const conditions = [];
+    const values = [];
+
+    if (filters.read !== undefined) {
+      conditions.push("`read` = ?");
+      values.push(filters.read ? 1 : 0);
+    }
+    if (filters.type) {
+      conditions.push("type = ?");
+      values.push(filters.type);
+    }
+    if (filters.priority) {
+      conditions.push("priority = ?");
+      values.push(filters.priority);
+    }
+
+    if (conditions.length > 0) {
+      sql += " WHERE " + conditions.join(" AND ");
+    }
+
+    const [rows] = await this.database.query(sql, values);
     return rows[0].count;
+  }
+
+  async countUnread() {
+    const [rows] = await this.database.query(
+      `SELECT COUNT(*) as unread FROM ${this.table} WHERE \`read\` = 0`
+    );
+    return rows[0].unread;
   }
 
   async findById(id) {
     const [rows] = await this.database.query(
-      `SELECT * FROM ${this.table} WHERE id = ?`,
+      `SELECT id, type, title, content, priority, \`read\`, created_at FROM ${this.table} WHERE id = ?`,
       [id]
     );
 
@@ -72,9 +98,11 @@ class Notification extends AbstractRepository {
   }
 
   async markAsRead(id) {
+    // Ici j'ajoute automatiquement la date pour read_at (updated_at se fait dans la bd)
+    const now = new Date();
     await this.database.query(
-      `UPDATE ${this.table} SET \`read\` = 1 WHERE id = ?`,
-      [id]
+      `UPDATE ${this.table} SET \`read\` = 1, read_at = ? WHERE id = ?`,
+      [now, id]
     );
     return this.findById(id);
   }
@@ -89,4 +117,4 @@ class Notification extends AbstractRepository {
   }
 }
 
-module.exports = Notification;
+module.exports = new Notification();
