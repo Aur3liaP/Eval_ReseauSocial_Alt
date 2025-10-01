@@ -55,13 +55,14 @@ class Event extends AbstractRepository {
   }
 
   async delete(id) {
-    await this.database.query(
+    const [rows] = await this.database.query(
       `DELETE FROM ${this.table} WHERE id = ?`,
       [id]
     );
-    return true;
+
+    return rows;
   }
 
-  }
+}
 
 module.exports = new Event();
