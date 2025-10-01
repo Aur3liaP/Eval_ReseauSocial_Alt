@@ -1,11 +1,21 @@
+import { useState } from "react";
 import './App.css'
+import Navbar from "./components/Navbar";
+import Events from "./components/events/Events";
+import Resources from "./components/resources/Resources";
+import Notifications from "./components/notifications/Notifications";
 
 function App() {
-
+  const [activeTab, setActiveTab] = useState<"events" | "resources" | "notifications">("events");
 
   return (
-    <div className=''>
-      App
+    <div className='min-h-screen bg-gray-50'>
+      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <div className="container mx-auto p-6">
+        {activeTab === "events" && <Events />}
+        {activeTab === "resources" && <Resources />}
+        {activeTab === "notifications" && <Notifications />}
+      </div>
     </div>
   )
 }
