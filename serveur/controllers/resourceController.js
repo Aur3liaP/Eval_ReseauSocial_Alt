@@ -79,26 +79,41 @@ const deleteResource = async (req, res) => {
 
 
 const downloadResource = async (req, res) => {
+    const path = require('path');
     try {
+        const { id } = req.params;
+        const resource = await Resource.findById(id);
+
+        if (!resource) {
+            return res.status(404).json({ error: "Resource not found" });
+        }
+
+        const filePath = path.join(__dirname, '..', '..', 'storage', resource.path);
+        const fileName = resource.title + path.extname(resource.path);
+
+        res.download(filePath, fileName, (err) => {
+            if (err) {
+                console.error("Error during downloading resource:", err);
+                if (err.code === 'ENOENT') {
+                    return res.status(404).json({ error: "File not found on server" });
+                }
+                res.status(500).json({ error: "Server error during download" });
+            }
+        });
 
    } catch (error) {
-        console.error("Error download resource :", error);
+        console.error("Error downloading resource :", error);
         res.status(500).json({ error: "Server error"});
    }
 }
 
 const accessResource = async (req, res) => {
     try {
-        const { id } = req.params;
-        const { user_id, access_type, expires_at } = req.body;
+        const { id: resource_id } = req.params;
+        const { user_id, access_type, expires_at, granted_by_id } = req.body;
 
-        const existingAccess = await ResourceAccess.findByResourceAndUser(id, user_id);
-        if (!existingAccess) {
-              return res.status(404).json({ error: "Resource or User not found"});
-            }
-        
-            const updatedAccessResource = await ResourceAccess.create(id, user_id, access_type, expires_at);
-            res.status(200).json(updatedAccessResource);
+        const updatedAccessResource = await ResourceAccess.create(resource_id, user_id, access_type, expires_at, granted_by_id);
+        res.status(200).json(updatedAccessResource);
    } catch (error) {
         console.error("Error updating resource access :", error);
         res.status(500).json({ error: "Server error"});
