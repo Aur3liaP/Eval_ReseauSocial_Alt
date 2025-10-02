@@ -6,6 +6,7 @@ import {
 } from "./NotificationContext";
 import type { NotificationsApiResponse } from "../models/NotificationsModel";
 import fetcher from "../utils/Fetcher";
+import { mockNotificationsData } from "../lib/mockNotifications";
 
 interface NotificationProviderProps {
   children: React.ReactNode;
@@ -19,19 +20,27 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     fetcher
   );
 
-  const notifications = data?.data || [];
-  const unreadCount = data?.unread || 0;
-  const total = data?.total || 0;
+  const notifications = data?.data || mockNotificationsData;
+  const unreadCount = data?.unread || mockNotificationsData.filter(n => n.read===0).length;
+  const total = data?.total || mockNotificationsData.length;
   const isError = !!error;
 
   const markAsRead = async (id: number) => {
-    await fetch(`${notificationRoute}/${id}/read`, { method: "PUT" });
-    await mutate();
+    try {
+      await fetch(`${notificationRoute}/${id}/read`, { method: "PUT" });
+      await mutate();
+    } catch {
+      console.warn("API down -> using mockDatas");
+    }
   };
 
   const markAllAsRead = async () => {
-    await fetch(`${notificationRoute}/read-all`, { method: "PUT" });
-    await mutate();
+    try {
+      await fetch(`${notificationRoute}/read-all`, { method: "PUT" });
+      await mutate();
+    } catch {
+      console.warn("API down -> using mockDatas");
+    }
   };
 
   const value: NotificationContextType = {
