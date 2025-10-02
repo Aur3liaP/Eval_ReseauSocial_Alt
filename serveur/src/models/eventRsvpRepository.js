@@ -23,6 +23,23 @@ class Event extends AbstractRepository {
     return rows[0];
   }
 
+  async findByEventAndUser(eventId, userId) {
+    const [rows] = await this.database.query(
+      `SELECT
+      ${this.table}.*,
+      CONCAT(users.firstname, ' ', users.lastname) AS user_name,
+      users.email AS user_email
+    FROM
+      ${this.table}
+    JOIN
+      users ON ${this.table}.user_id = users.id
+    WHERE
+      ${this.table}.event_id = ? AND ${this.table}.user_id = ?`,
+      [eventId, userId]
+    );
+    return rows[0];
+  }
+
   async update(id, eventId, updates) {
     const fields = Object.keys(updates)
       .map((key) => `${key} = ?`)

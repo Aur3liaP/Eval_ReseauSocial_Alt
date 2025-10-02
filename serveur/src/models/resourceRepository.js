@@ -33,7 +33,13 @@ class Resource extends AbstractRepository {
 
   async findById(id) {
     const [rows] = await this.database.query(
-      `SELECT * FROM ${this.table} WHERE id = ?`,
+      `SELECT
+      ${this.table}.*,
+      CONCAT(users.firstname, ' ', users.lastname) AS user_name
+       FROM ${this.table}
+      JOIN
+      users ON ${this.table}.creator_id = users.id
+       WHERE ${this.table}.id = ?`,
       [id]
     );
     return rows[0];

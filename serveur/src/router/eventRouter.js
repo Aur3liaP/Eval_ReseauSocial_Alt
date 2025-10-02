@@ -7,6 +7,7 @@ const {
   deleteEvent,
 } = require("../controllers/eventController.js");
 const {
+  getRsvp,
   addRsvp,
   updateRsvp,
 } = require("../controllers/eventRsvpController.js");
@@ -19,6 +20,8 @@ eventRouter.get("/:id", eventDetails);
 eventRouter.post("/", eventValidator, addEvent);
 eventRouter.put("/:id", updateEvent);
 eventRouter.delete("/:id", deleteEvent);
+
+eventRouter.get("/:eventId/rsvps/:userId", getRsvp);
 eventRouter.post("/:eventId/rsvps", eventRsvpValidator, addRsvp);
 eventRouter.put("/:eventId/rsvps/:id", updateRsvp);
 
