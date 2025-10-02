@@ -5,6 +5,8 @@ export interface EventRsvp {
   notes?: string;
   created_at: string;
   updated_at: string;
+  user_name: string;
+  user_email: string;
 }
 
 export interface EventRsvpApiResponse {

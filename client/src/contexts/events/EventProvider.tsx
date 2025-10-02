@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import { EventContext, type EventContextType } from "./EventContext";
 import type { EventsApiResponse, Event } from "../../models/EventModel";
+import type { EventRsvpApiResponse } from "../../models/EventRsvpModel";
 import fetcher from "../../utils/Fetcher";
 import { mockEvents } from "../../lib/mockEvent";
 
@@ -17,8 +18,8 @@ export function EventProvider({ children }: EventProviderProps) {
     fetcher
   );
 
-  const events = data?.data || mockEvents;
-  const total = data?.total ?? mockEvents.length;
+  const events = Array.isArray(data) ? data : data?.data || mockEvents;
+  const total = Array.isArray(data) ? data.length : data?.total ?? mockEvents.length;
   const isError = !!error;
 
   // POST
@@ -29,7 +30,7 @@ export function EventProvider({ children }: EventProviderProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(eventData),
       });
-      await mutate();
+      await mutate(undefined, { revalidate: true });
     } catch {
       console.warn("API down -> unable to create event");
     }
@@ -68,6 +69,26 @@ export function EventProvider({ children }: EventProviderProps) {
     }
   };
 
+  // GET rsvp
+  const getRsvp = async (eventId: number, userId: number) => {
+    try {
+      const res = await fetch(`${eventRoute}/${eventId}/rsvps/${userId}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) {
+        throw new Error(`Failed to fetch RSVP: ${res.statusText}`);
+      }
+
+      const data: EventRsvpApiResponse = await res.json();
+      return data.data; // tu récupères ton EventRsvp
+    } catch (err) {
+      console.error("Error fetching RSVP", err);
+      return null;
+    }
+  };
+
   const value: EventContextType = {
     events,
     total,
@@ -77,6 +98,7 @@ export function EventProvider({ children }: EventProviderProps) {
     addEvent,
     updateEvent,
     addRsvp,
+    getRsvp,
     mutateEvents: mutate,
   };
 

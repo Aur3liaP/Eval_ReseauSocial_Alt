@@ -4,7 +4,7 @@ import { mockResources } from "./mockResources";
 export const mockEvents: Event[] = [
   {
     id: 1,
-    title: "Team Building Workshop",
+    title: "Team Building Workshops",
     description: "Annual team building event for all employees.",
     start_date: "2024-12-15",
     end_date: "2024-12-15",
@@ -16,7 +16,7 @@ export const mockEvents: Event[] = [
     current_participants: 22,
     status: "UPCOMING",
     creator_id: 1,
-    resources: [mockResources[0], mockResources[1]],
+    resources: ['Doc_technique_a.pdf', 'Images']
   },
   {
     id: 2,
@@ -32,6 +32,6 @@ export const mockEvents: Event[] = [
     current_participants: 8,
     status: "ONGOING",
     creator_id: 2,
-    resources: [mockResources[2]],
+    resources: ['Doc_technique_b.pdf', 'Images']
   }
 ];

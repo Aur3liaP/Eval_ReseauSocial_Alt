@@ -6,8 +6,24 @@ class Event extends AbstractRepository {
   }
 
   async findAll() {
-    const [rows] = await this.database.query(`SELECT * FROM ${this.table}`);
-    return rows;
+    const [rows] = await this.database.query(
+      `SELECT 
+      ${this.table}.*,
+    GROUP_CONCAT(DISTINCT SharedResources.title SEPARATOR '||') AS resource_names
+    FROM ${this.table}
+    LEFT JOIN EventResources ON ${this.table}.id = EventResources.event_id
+    LEFT JOIN SharedResources ON EventResources.resource_id = SharedResources.id
+    GROUP BY ${this.table}.id`
+    );
+
+    return rows.map((row) => {
+    const { resource_names, ...eventData } = row;
+    
+    return {
+      ...eventData,
+      resources: resource_names ? resource_names.split("||") : []
+    };
+  });
   }
 
   async create(data) {

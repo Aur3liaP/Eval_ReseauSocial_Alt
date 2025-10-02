@@ -1,12 +1,11 @@
 import LinkEventSVG from "../../assets/svg/events/LinkEventSVG";
 import LocalisationEventSVG from "../../assets/svg/events/LocalisationEventSVG";
 import { useState } from "react";
-import type { Event } from "../../models/EventModel";
+import type { EventCreateInput  } from "../../models/EventModel";
 
 interface ModaleCreateEventProps {
   onClose: () => void;
-  // Le type de newEventData doit correspondre à l'Event sans les champs gérés par le backend/parent
-  onCreateEvent: (newEventData: Omit<Event, 'id' | 'current_participants' | 'resources' | 'status' | 'creator_id'>) => Promise<void>; 
+  onCreateEvent: (newEventData: EventCreateInput ) => Promise<void>; 
 }
 
 export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCreateEventProps) {
@@ -20,6 +19,7 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
   const [locationType, setLocationType] = useState<'PHYSICAL' | 'ONLINE' | 'HYBRID'>('PHYSICAL');
   const [onlineLink, setOnlineLink] = useState('');
   const [maxParticipants, setMaxParticipants] = useState<number | ''>('');
+  const [resources, setResources] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -62,6 +62,7 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
       location_type: locationType,
       online_link: (locationType === 'ONLINE' || locationType === 'HYBRID') && onlineLink ? onlineLink : undefined,
       max_participants: maxParticipants !== '' ? Number(maxParticipants) : undefined,
+      resources : resources,
     };
 
     try {
