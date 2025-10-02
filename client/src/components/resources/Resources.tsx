@@ -2,12 +2,12 @@ import type { Resource } from "../../models/ResourceModel";
 import { mockResources } from "../../lib/mockResources";
 import { useEffect, useRef, useState } from "react";
 import ArrowResourceSVG from "../../assets/svg/ArrowSVG";
-import PublicResourceSVG from "../../assets/svg/PublicResourceSVG";
-import PrivateResourceSVG from "../../assets/svg/PrivateResourceSVG";
-import FolderResourceSVG from "../../assets/svg/FolderResourceSVG";
-import FileResourceSVG from "../../assets/svg/FileResourceSVG";
-import BackArrowSVG from "../../assets/svg/BackArrowSVG";
-import AddResourceSVG from "../../assets/svg/AddResourceSVG";
+import PublicResourceSVG from "../../assets/svg/resources/PublicResourceSVG";
+import PrivateResourceSVG from "../../assets/svg/resources/PrivateResourceSVG";
+import FolderResourceSVG from "../../assets/svg/resources/FolderResourceSVG";
+import FileResourceSVG from "../../assets/svg/resources/FileResourceSVG";
+import BackArrowSVG from "../../assets/svg/resources/BackArrowSVG";
+import AddResourceSVG from "../../assets/svg/resources/AddResourceSVG";
 import ModaleCreateNewResource from "./ModaleCreateNewResource";
 import ModaleFileProperties from "./ModaleFileProperties";
 
