@@ -1,4 +1,4 @@
-export default function PrivateResourceSVG() {
+export default function FileResourceSVG() {
   return (
     <>
       
