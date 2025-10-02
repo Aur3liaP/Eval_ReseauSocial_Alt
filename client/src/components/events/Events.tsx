@@ -6,17 +6,19 @@ import LocalisationEventSVG from "../../assets/svg/events/LocalisationEventSVG";
 import PeopleEventSVG from "../../assets/svg/events/PeopleEventSVG";
 import FileResourceSVG from "../../assets/svg/resources/FileResourceSVG";
 import ModaleRsvp from "./ModaleRsvp";
+import ModaleCreateEvent from "./ModaleCreateEvent";
 
 function Events() {
 
   const [showRsvpModal, setShowRsvpModal] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <>
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-semibold text-gray-800">Events</h1>
-        <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
+        <button onClick={() => setShowCreateModal(true)} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
           Create Event
         </button>
       </div>
@@ -119,7 +121,10 @@ function Events() {
       </div>
     </div>
     
-    {/* Modale */}
+    {/* Modales */}
+          {showCreateModal && (
+            <ModaleCreateEvent onClose={() => setShowCreateModal(false)} />
+          )}
          {showRsvpModal && (
             <ModaleRsvp onClose={() => setShowRsvpModal(false)} />
           )}
