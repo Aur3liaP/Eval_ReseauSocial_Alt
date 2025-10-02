@@ -1,6 +1,6 @@
 import AlertNotificationSVG from "../../assets/notifications/AlertNotificationsSVG";
 import BellNotificationsSVG from "../../assets/notifications/BellNotificationsSVG";
-import ArrowResourceSVG from "../../assets/svg/ArrowSVG";
+import ArrowResourceSVG from "../../assets/svg/ChevronSVG";
 import CalendarEventSVG from "../../assets/svg/events/CalendarEventSVG";
 import FileResourceSVG from "../../assets/svg/resources/FileResourceSVG";
 
@@ -12,14 +12,16 @@ function Notifications() {
           <div className="flex items-center justify-between p-4 border-b border-gray-200">
             <div className="flex items-center gap-2">
               <div className="relative">
-                <BellNotificationsSVG/>
+                <BellNotificationsSVG />
 
                 {/* Affiche nombre de notifications non lues */}
                 <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
                   <span className="text-xs text-white">2</span>
                 </div>
               </div>
-              <h2 className="text-lg font-semibold text-gray-800">Notifications</h2>
+              <h2 className="text-lg font-semibold text-gray-800">
+                Notifications
+              </h2>
             </div>
             <button className="text-sm text-blue-600 hover:text-blue-700 transition-colors">
               Mark all as read
@@ -31,15 +33,16 @@ function Notifications() {
             <div className="p-4 transition-colors bg-blue-50">
               <div className="flex items-start gap-4">
                 <div className="p-2 bg-white rounded-full shadow-sm">
-                  {/* text-blue-600 */}
-                  <CalendarEventSVG/>
+                  <CalendarEventSVG color="blue" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
                     <h4 className="text-sm font-medium text-gray-800">
                       New Event Invitation
                     </h4>
-                    <span className="text-xs text-gray-500">10 minutes ago</span>
+                    <span className="text-xs text-gray-500">
+                      10 minutes ago
+                    </span>
                   </div>
                   <p className="text-sm text-gray-600 mb-2">
                     You have been invited to "Team Building Workshop"
@@ -51,21 +54,20 @@ function Notifications() {
 
                     {/* Si non lu :  */}
                     <span className="flex items-center gap-1 text-xs text-blue-600">
-                      <div className="w-2 h-2 rounded-full bg-blue-600"></div>New
+                      <div className="w-2 h-2 rounded-full bg-blue-600"></div>
+                      New
                     </span>
-                    
                   </div>
                 </div>
                 <button className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors">
-                  <ArrowResourceSVG/>
+                  <ArrowResourceSVG />
                 </button>
               </div>
             </div>
             <div className="p-4 transition-colors ">
               <div className="flex items-start gap-4">
                 <div className="p-2 bg-white rounded-full shadow-sm">
-                  <FileResourceSVG/>
-                  {/* text-green-600 */}
+                  <FileResourceSVG color="green" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
@@ -84,14 +86,14 @@ function Notifications() {
                   </div>
                 </div>
                 <button className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors">
-                  <ArrowResourceSVG/>
+                  <ArrowResourceSVG />
                 </button>
               </div>
             </div>
             <div className="p-4 transition-colors bg-blue-50">
               <div className="flex items-start gap-4">
                 <div className="p-2 bg-white rounded-full shadow-sm">
-                  <AlertNotificationSVG/>
+                  <AlertNotificationSVG />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
@@ -108,12 +110,13 @@ function Notifications() {
                       high priority
                     </span>
                     <span className="flex items-center gap-1 text-xs text-blue-600">
-                      <div className="w-2 h-2 rounded-full bg-blue-600"></div>New
+                      <div className="w-2 h-2 rounded-full bg-blue-600"></div>
+                      New
                     </span>
                   </div>
                 </div>
                 <button className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors">
-                  <ArrowResourceSVG/>
+                  <ArrowResourceSVG />
                 </button>
               </div>
             </div>
