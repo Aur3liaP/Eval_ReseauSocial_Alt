@@ -33,7 +33,7 @@ export const mockNotificationsData: Notification[] = [
     type: "message",
     title: "Welcome",
     content: "Welcome to the platform!",
-    priority: "high",
+    priority: "low",
     read: 1,
     created_at: "2025-09-30T13:46:02.000Z"
   }
