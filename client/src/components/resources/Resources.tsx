@@ -2,7 +2,7 @@ import type { Resource } from "../../models/ResourceModel";
 import { mockResources } from "../../lib/mockResources";
 import { useEffect, useRef, useState } from "react";
 import ArrowResourceSVG from "../../assets/svg/ArrowSVG";
-import PublicResourceSVG from "../../assets/svg/PublicResourceSVG copy";
+import PublicResourceSVG from "../../assets/svg/PublicResourceSVG";
 import PrivateResourceSVG from "../../assets/svg/PrivateResourceSVG";
 import FolderResourceSVG from "../../assets/svg/FolderResourceSVG";
 import FileResourceSVG from "../../assets/svg/FileResourceSVG";
@@ -80,23 +80,23 @@ function Resources() {
     setEditingTitle("");
   };
   
+  // fermer menu settings :
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        settingsMenuRef.current &&
+        !settingsMenuRef.current.contains(event.target as Node) &&
+        showSettingsMenu
+      ) {
+        setShowSettingsMenu(false);
+      }
+    };
 
-  // useEffect(() => {
-  //   const handleClickOutside = (event: MouseEvent) => {
-  //     if (
-  //       settingsMenuRef.current &&
-  //       !settingsMenuRef.current.contains(event.target as Node) &&
-  //       showSettingsMenu
-  //     ) {
-  //       setShowSettingsMenu(false);
-  //     }
-  //   };
-
-  //   document.addEventListener("mousedown", handleClickOutside);
-  //   return () => {
-  //     document.removeEventListener("mousedown", handleClickOutside);
-  //   };
-  // }, [showSettingsMenu]);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showSettingsMenu]);
 
   return (
     <>
@@ -115,7 +115,6 @@ function Resources() {
 
         
         <div className="p-2 border-b border-gray-200">
-          {/* Si on est rentré dans un dossier, dégrise, est cliquable et reviens au dossier parent */}
           <button
             onClick={goBack}
             disabled={currentFolder === null}
