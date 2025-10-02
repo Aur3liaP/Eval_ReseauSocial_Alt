@@ -17,11 +17,11 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
   const [location, setLocation] = useState('');
-  const [locationType, setLocationType] = useState<'PHYSICAL' | 'ONLINE' | 'HYBRID'>('PHYSICAL'); // Utilise 'HYBRID' aussi
+  const [locationType, setLocationType] = useState<'PHYSICAL' | 'ONLINE' | 'HYBRID'>('PHYSICAL');
   const [onlineLink, setOnlineLink] = useState('');
   const [maxParticipants, setMaxParticipants] = useState<number | ''>('');
   const [formError, setFormError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false); // Ajout pour l'état de soumission
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,8 +66,7 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
 
     try {
       await onCreateEvent(newEventData);
-      // Le parent gérera la fermeture de la modale en cas de succès
-    } catch (err: unknown) { // Correction du type 'any' en 'unknown'
+    } catch (err: unknown) {
       const errorMessage = (err instanceof Error) ? err.message : "Failed to create event.";
       setFormError(errorMessage);
     } finally {
@@ -262,8 +261,8 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
                 onChange={(e) => setDescription(e.target.value)}
               ></textarea>
             </div>
-            
-            <div>
+            {/* l'organizer ça sera avec l'id du user ? */}
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Organizer
               </label>
@@ -272,7 +271,7 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
                 className="w-full px-3 py-2 border border-gray-200 rounded"
                 value=""
               />
-            </div>
+            </div> */}
             <div className="flex justify-end gap-3 mt-6">
               <button
                 type="button"
