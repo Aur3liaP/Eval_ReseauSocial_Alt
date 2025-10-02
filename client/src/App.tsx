@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Events from "./components/events/Events";
 import Resources from "./components/resources/Resources";
 import Notifications from "./components/notifications/Notifications";
+import { NotificationProvider } from "./contexts/NotificationProvider";
 
 function App() {
   const [activeTab, setActiveTab] = useState<"events" | "resources" | "notifications">("resources");
@@ -14,7 +15,10 @@ function App() {
       <div className="container mx-auto p-6">
         {activeTab === "events" && <Events />}
         {activeTab === "resources" && <Resources />}
+
+        <NotificationProvider>
         {activeTab === "notifications" && <Notifications />}
+        </NotificationProvider>
       </div>
     </div>
   )

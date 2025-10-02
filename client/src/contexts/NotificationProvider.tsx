@@ -13,7 +13,9 @@ interface NotificationProviderProps {
 }
 
 export function NotificationProvider({ children }: NotificationProviderProps) {
-  const notificationRoute = "/api/notifications";
+  const notificationRoute = `${
+    import.meta.env.VITE_API_URL
+  }/api/v1/notifications`;
 
   const { data, error, isLoading, mutate } = useSWR<NotificationsApiResponse>(
     notificationRoute,
@@ -21,7 +23,7 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
   );
 
   const notifications = data?.data || mockNotificationsData;
-  const unreadCount = data?.unread || mockNotificationsData.filter(n => n.read===0).length;
+  const unreadCount = data?.unread ?? mockNotificationsData.filter((n) => n.read === 0).length;
   const total = data?.total || mockNotificationsData.length;
   const isError = !!error;
 
@@ -36,7 +38,14 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
 
   const markAllAsRead = async () => {
     try {
-      await fetch(`${notificationRoute}/read-all`, { method: "PUT" });
+      const unreadIds = notifications
+        .filter((n) => n.read === 0)
+        .map((n) => n.id);
+      await Promise.all(
+        unreadIds.map((id) =>
+          fetch(`${notificationRoute}/${id}/read`, { method: "PUT" })
+        )
+      );
       await mutate();
     } catch {
       console.warn("API down -> using mockDatas");

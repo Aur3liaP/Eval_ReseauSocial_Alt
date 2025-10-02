@@ -1,10 +1,10 @@
-import AlertNotificationSVG from "../assets/notifications/AlertNotificationsSVG";
-import BellNotificationsSVG from "../assets/notifications/BellNotificationsSVG";
-import MessageNotificationSVG from "../assets/notifications/MessageNotificationSVG";
+import AlertNotificationSVG from "../assets/svg/notifications/AlertNotificationsSVG";
+import BellNotificationsSVG from "../assets/svg/notifications/BellNotificationsSVG";
+import MessageNotificationSVG from "../assets/svg/notifications/MessageNotificationSVG";
 import CalendarEventSVG from "../assets/svg/events/CalendarEventSVG";
 import FileResourceSVG from "../assets/svg/resources/FileResourceSVG";
 import type { NotificationType } from "../models/NotificationsModel";
-
+import FriendNotificationSVG from "../assets/svg/notifications/FriendNotificationSVG";
 
 export const getNotificationIcon = (type: NotificationType) => {
   switch (type) {
@@ -16,6 +16,8 @@ export const getNotificationIcon = (type: NotificationType) => {
       return <AlertNotificationSVG />;
     case "message":
       return <MessageNotificationSVG />;
+    case "friend_request":
+      return <FriendNotificationSVG/>
     default:
       return <BellNotificationsSVG />;
   }

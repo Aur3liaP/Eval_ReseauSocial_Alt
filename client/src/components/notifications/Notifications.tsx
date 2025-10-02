@@ -1,32 +1,34 @@
-import type { Notification } from "../../models/NotificationsModel";
-import { mockNotificationsData } from "../../lib/mockNotifications";
-
-import BellNotificationsSVG from "../../assets/notifications/BellNotificationsSVG";
+import BellNotificationsSVG from "../../assets/svg/notifications/BellNotificationsSVG";
 import ChevronSVG from "../../assets/svg/ChevronSVG";
 
-import {formatTimeAgo} from "../../utils/FormatTimeAgo"
-import {GetPriorityNotifications} from "../../utils/GetPriorityNotifications"
-import {getNotificationIcon} from "../../utils/GetNotificationIcon"
-import { useState } from "react";
+import { formatTimeAgo } from "../../utils/FormatTimeAgo";
+import { GetPriorityNotifications } from "../../utils/GetPriorityNotifications";
+import { getNotificationIcon } from "../../utils/GetNotificationIcon";
+import { useNotifications } from "../../hooks/useNotifications";
 
 function Notifications() {
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotificationsData);
+  const {
+    notifications,
+    unreadCount,
+    isLoading,
+    isError,
+    markAllAsRead,
+    markAsRead,
+  } = useNotifications();
 
-  const unreadCount = notifications.filter((notif) => notif.read === 0).length;
+  if (isLoading) {
+    return <div className="p-4 text-center">Loading notifications...</div>;
+  }
 
-  const markAllAsRead = () => {
-    setNotifications(
-      notifications.map((notif) => ({ ...notif, read: 1 }))
+  if (isError) {
+    return (
+      <div className="p-4 text-center">
+        Failed to load notifications :( Try to reload !
+      </div>
     );
-  };
+  }
 
-  const markAsRead = (id: number) => {
-    setNotifications(
-      notifications.map((notif) =>
-        notif.id === id ? { ...notif, read: 1 } : notif
-      )
-    );
-  };
+  console.log(unreadCount);
 
   return (
     <>
@@ -49,7 +51,6 @@ function Notifications() {
               </h2>
             </div>
 
-
             <button
               onClick={markAllAsRead}
               disabled={unreadCount === 0}
@@ -65,8 +66,10 @@ function Notifications() {
 
           {/* --Notifications-- */}
           <div className="divide-y divide-gray-200">
-              {notifications.length === 0 ? (
-              <div className="p-4 text-center text-gray-500">No notifications to display.</div>
+            {notifications.length === 0 ? (
+              <div className="p-4 text-center text-gray-500">
+                No notifications to display.
+              </div>
             ) : (
               notifications.map((notif) => (
                 <div
@@ -110,19 +113,17 @@ function Notifications() {
                       </div>
                     </div>
 
-                      <button
-                        onClick={() => markAsRead(notif.id)}
-                        className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors"
-                        aria-label={`Mark "${notif.title}" as read`}
-                      >
-                        <ChevronSVG/>
-                      </button>
-                      
+                    <button
+                      onClick={() => markAsRead(notif.id)}
+                      className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors"
+                      aria-label={`Mark "${notif.title}" as read`}
+                    >
+                      <ChevronSVG />
+                    </button>
                   </div>
                 </div>
               ))
             )}
-
           </div>
         </div>
       </div>
