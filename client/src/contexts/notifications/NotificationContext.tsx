@@ -3,7 +3,7 @@ import type { KeyedMutator } from "swr";
 import type {
   Notification,
   NotificationsApiResponse,
-} from "../models/NotificationsModel";
+} from "../../models/NotificationsModel";
 
 export interface NotificationContextType {
   notifications: Notification[];
