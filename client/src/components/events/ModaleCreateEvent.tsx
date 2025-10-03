@@ -8,6 +8,20 @@ interface ModaleCreateEventProps {
   onCreateEvent: (newEventData: EventCreateInput ) => Promise<void>; 
 }
 
+/**
+ * ModaleCreateEvent - Modale permettant de créer un nouvel événement.
+ * @param {Object} props - Props du composant
+ * @param {() => void} props.onClose - Callback appelé quand l'utilisateur ferme la modale.
+ * @param {(newEventData: EventCreateInput) => Promise<void>} props.onCreateEvent - Callback appelé lors de la soumission du formulaire, reçoit les données saisies.
+ * @example
+ * <ModaleCreateEvent
+ *   onClose={() => setShowCreateModal(false)}
+ *   onCreateEvent={async (data) => {
+ *     console.log("Nouvel event créé:", data);
+ *   }}
+ * />
+ */
+
 export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCreateEventProps) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');

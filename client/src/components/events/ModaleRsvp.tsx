@@ -13,6 +13,26 @@ interface ModaleRsvpProps {
   userId: number;
 }
 
+/**
+ * ModaleRsvp - Modale permettant à un utilisateur de répondre à un événement (RSVP).
+ * @param {Object} props - Props du composant
+ * @param {() => void} props.onClose - Callback appelé quand l'utilisateur ferme la modale.
+ * @param {number} props.eventId - ID de l'événement concerné.
+ * @param {string} props.eventTitle - Titre de l'événement (affiché dans la modale).
+ * @param {(eventId: number, status: "attending" | "maybe" | "declined", notes?: string) => Promise<void>} props.onRsvp - Callback appelé lors de la soumission de la réponse.
+ * @param {number} props.userId - ID de l'utilisateur qui répond.
+ * @example
+ * <ModaleRsvp
+ *   onClose={() => setShowRsvpModal(false)}
+ *   eventId={12}
+ *   eventTitle="Atelier React"
+ *   userId={1}
+ *   onRsvp={async (eventId, status, notes) => {
+ *     console.log(`User responded ${status} to event ${eventId}`, notes);
+ *   }}
+ * />
+ */
+
 export default function ModaleRsvp({
   onClose,
   eventId,

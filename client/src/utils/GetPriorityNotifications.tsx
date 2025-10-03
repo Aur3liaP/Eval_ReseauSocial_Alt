@@ -1,5 +1,14 @@
 import type { NotificationPriority } from "../models/NotificationsModel";
 
+/**
+ * Retourne les classes CSS Tailwind pour styliser une notification selon sa priorité
+ * @param priority - Niveau de priorité (high, medium, low)
+ * @returns Classes CSS pour le fond et le texte
+ * @example
+ * GetPriorityNotifications('high') // 'bg-red-100 text-red-800'
+ * GetPriorityNotifications('medium') // 'bg-yellow-100 text-yellow-800'
+ */
+
 export const GetPriorityNotifications = (priority: NotificationPriority) => {
   switch (priority) {
     case "high":

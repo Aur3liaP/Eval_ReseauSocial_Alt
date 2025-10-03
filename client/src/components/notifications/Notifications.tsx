@@ -1,4 +1,4 @@
-import BellNotificationsSVG from "../../assets/svg/notifications/BellNotificationsSVG";
+import BellNotificationsSVG from "../../assets/svg/BellNotificationsSVG";
 import ChevronSVG from "../../assets/svg/ChevronSVG";
 
 import { formatTimeAgo } from "../../utils/FormatTimeAgo";
@@ -27,8 +27,6 @@ function Notifications() {
       </div>
     );
   }
-
-  console.log(unreadCount);
 
   return (
     <>

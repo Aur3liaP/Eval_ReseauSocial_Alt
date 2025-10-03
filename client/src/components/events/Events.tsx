@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CalendarEventSVG from "../../assets/svg/events/CalendarEventSVG";
+import CalendarEventSVG from "../../assets/svg/CalendarEventSVG";
 import ClockEventSVG from "../../assets/svg/events/ClockEventSVG";
 import LinkEventSVG from "../../assets/svg/events/LinkEventSVG";
 import LocalisationEventSVG from "../../assets/svg/events/LocalisationEventSVG";
@@ -22,7 +22,6 @@ function Events() {
 
   // Context :
   const { events, isLoading, isError, addEvent, addRsvp } = useEvents();
-  
 
   if (isLoading) {
     return <div className="p-4 text-center">Loading notifications...</div>;
@@ -128,24 +127,25 @@ function Events() {
                     </p>
                   )}
 
-                    {event.resources && event.resources.length > 0 && (
+                  {event.resources && event.resources.length > 0 && (
                     <div>
-                    <p className="text-sm font-medium text-gray-700 mb-2">Resources</p>
+                      <p className="text-sm font-medium text-gray-700 mb-2">
+                        Resources
+                      </p>
 
-                    <div className="flex flex-wrap gap-2">
-                      {event.resources.map((resourceTitle, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-1 px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700"
-                        >
-                          <FileResourceSVG />
-                          <span>{resourceTitle}</span>
-                        </div>
-                      ))}
-                    </div>
+                      <div className="flex flex-wrap gap-2">
+                        {event.resources.map((resourceTitle, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-1 px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700"
+                          >
+                            <FileResourceSVG />
+                            <span>{resourceTitle}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
-
                 </div>
                 <div className="ml-6">
                   <button

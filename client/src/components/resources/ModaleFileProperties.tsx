@@ -7,9 +7,21 @@ interface ModaleFilePropertiesProps {
   // onSave: (updatedResource: Resource) => void;
 }
 
+/**
+ * ModaleFileProperties - Modale permettant d'afficher et modifier les propriétés d'un fichier/ressource.
+ * @param {Object} props - Props du composant
+ * @param {Resource} props.resource - La ressource dont on souhaite afficher/éditer les propriétés.
+ * @param {() => void} props.onClose - Callback appelé lorsque l'utilisateur ferme la modale.
+ * @example
+ * <ModaleFileProperties
+ *   resource={selectedResource}
+ *   onClose={() => setShowFileProperties(false)}
+ * />
+ */
+
 export default function ModaleFileProperties({ resource, onClose }: ModaleFilePropertiesProps) {
   const [visibility, setVisibility] = useState<"private" | "public">(resource.is_public === 1 ? "public" : "private");
-  // Ici on peut récupérer le creator_id mais après pour avoir le normalizeModuleId...
+ 
   const [author, setAuthor] = useState(resource.creator_id.toString());
   const [description, setDescription] = useState(resource.description);
 

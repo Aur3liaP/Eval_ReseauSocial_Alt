@@ -4,6 +4,16 @@ interface ModaleCreateNewResourceProps {
   onClose: () => void; 
 }
 
+/**
+ * ModaleCreateNewResource - Modale permettant de créer une nouvelle ressource (dossier ou fichier).
+ * @param {Object} props - Props du composant
+ * @param {() => void} props.onClose - Callback appelé lorsque l'utilisateur ferme la modale.
+ * @example
+ * <ModaleCreateNewResource
+ *   onClose={() => setShowNewResourceModal(false)}
+ * />
+ */
+
 export default function ModaleCreateNewResource({onClose} : ModaleCreateNewResourceProps) {
   const [type, setType] = useState<"folder" | "file">("folder");
   const [visibility, setVisibility] = useState<"private" | "public">("private");
