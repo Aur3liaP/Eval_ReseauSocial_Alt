@@ -1,5 +1,4 @@
 import type { Event } from "../models/EventModel";
-import { mockResources } from "./mockResources";
 
 export const mockEvents: Event[] = [
   {

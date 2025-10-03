@@ -9,7 +9,7 @@ import FileResourceSVG from "../../assets/svg/resources/FileResourceSVG";
 import ModaleRsvp from "./ModaleRsvp";
 import ModaleCreateEvent from "./ModaleCreateEvent";
 
-import type { Event as EventModel } from "../../models/EventModel";
+import type { EventCreateInput } from "../../models/EventModel";
 import { useEvents } from "../../hooks/useEvent";
 
 function Events() {
@@ -55,7 +55,7 @@ function Events() {
     }
   };
 
-  const handleCreateEventSubmit = async (newEventData: EventModel) => {
+  const handleCreateEventSubmit = async (newEventData: EventCreateInput) => {
     try {
       const eventToCreate = {
         ...newEventData,
@@ -128,8 +128,10 @@ function Events() {
                     </p>
                   )}
 
-
                     {event.resources && event.resources.length > 0 && (
+                    <div>
+                    <p className="text-sm font-medium text-gray-700 mb-2">Resources</p>
+
                     <div className="flex flex-wrap gap-2">
                       {event.resources.map((resourceTitle, idx) => (
                         <div
@@ -141,8 +143,8 @@ function Events() {
                         </div>
                       ))}
                     </div>
+                    </div>
                   )}
-
 
                 </div>
                 <div className="ml-6">

@@ -4,6 +4,7 @@ import type { EventsApiResponse, Event } from "../../models/EventModel";
 import type { EventRsvpApiResponse } from "../../models/EventRsvpModel";
 import fetcher from "../../utils/Fetcher";
 import { mockEvents } from "../../lib/mockEvent";
+import { extractDate, extractTime } from "../../utils/FormatDateTime";
 
 interface EventProviderProps {
   children: React.ReactNode;
@@ -18,8 +19,18 @@ export function EventProvider({ children }: EventProviderProps) {
     fetcher
   );
 
-  const events = Array.isArray(data) ? data : data?.data || mockEvents;
-  const total = Array.isArray(data) ? data.length : data?.total ?? mockEvents.length;
+  const events = (Array.isArray(data) ? data : data?.data || mockEvents).map(
+    (event) => ({
+      ...event,
+      start_date: extractDate(event.start_date),
+      end_date: extractDate(event.end_date),
+      start_time: extractTime(event.start_date),
+      end_time: extractTime(event.end_date),
+    })
+  );
+  const total = Array.isArray(data)
+    ? data.length
+    : data?.total ?? mockEvents.length;
   const isError = !!error;
 
   // POST

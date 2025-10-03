@@ -19,7 +19,7 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
   const [locationType, setLocationType] = useState<'PHYSICAL' | 'ONLINE' | 'HYBRID'>('PHYSICAL');
   const [onlineLink, setOnlineLink] = useState('');
   const [maxParticipants, setMaxParticipants] = useState<number | ''>('');
-  const [resources, setResources] = useState('');
+
   const [formError, setFormError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -62,7 +62,6 @@ export default function ModaleCreateEvent({ onClose, onCreateEvent }: ModaleCrea
       location_type: locationType,
       online_link: (locationType === 'ONLINE' || locationType === 'HYBRID') && onlineLink ? onlineLink : undefined,
       max_participants: maxParticipants !== '' ? Number(maxParticipants) : undefined,
-      resources : resources,
     };
 
     try {
