@@ -15,7 +15,7 @@ async function seed() {
   const [rows] = await connection.query("SELECT COUNT(*) AS count FROM Users");
   if (rows[0].count === 0) {
     const sql = fs.readFileSync(
-      path.join(__dirname, "data", "fakedata.sql"),
+      path.join(__dirname, "src", "data", "fakedata.sql"),
       "utf-8"
     );
     await connection.query(sql);

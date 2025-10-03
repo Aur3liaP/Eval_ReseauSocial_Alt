@@ -40,7 +40,7 @@ const resourceValidator = [
     .notEmpty()
     .isBoolean()
     .withMessage(
-      "La visibilité (is_public) est obligatoire et doit être un booléen"
+      "La visibilité (is_public) est obligatoire et doit être un booléen",
     ),
 
   body("creator_id")

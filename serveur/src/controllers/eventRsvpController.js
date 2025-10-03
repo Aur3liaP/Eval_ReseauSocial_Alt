@@ -1,7 +1,6 @@
 const EventRsvp = require("../models/eventRsvpRepository");
 const Event = require("../models/eventRepository");
 
-
 const getRsvp = async (req, res) => {
   try {
     const { eventId, userId } = req.params;
@@ -23,7 +22,6 @@ const getRsvp = async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 };
-
 
 const addRsvp = async (req, res) => {
   try {

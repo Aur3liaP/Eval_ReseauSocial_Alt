@@ -8,7 +8,7 @@ class ResourceAccess extends AbstractRepository {
   async findByResourceAndUser(resourceId, userId) {
     const [rows] = await this.database.query(
       `SELECT * FROM ${this.table} WHERE resource_id = ? AND user_id = ?`,
-      [resourceId, userId]
+      [resourceId, userId],
     );
 
     return rows[0];
@@ -25,7 +25,7 @@ class ResourceAccess extends AbstractRepository {
         data.expires_at,
         data.granted_by_id,
         data.granted_at,
-      ]
+      ],
     );
 
     return { result };

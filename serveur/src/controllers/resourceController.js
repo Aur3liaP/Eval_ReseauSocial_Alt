@@ -88,7 +88,7 @@ const downloadResource = async (req, res) => {
       "..",
       "..",
       "serveur",
-      "storage"
+      "storage",
     );
     const relativePath = resource.path.startsWith("/")
       ? resource.path.slice(1)

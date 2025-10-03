@@ -13,17 +13,17 @@ class Event extends AbstractRepository {
     FROM ${this.table}
     LEFT JOIN EventResources ON ${this.table}.id = EventResources.event_id
     LEFT JOIN SharedResources ON EventResources.resource_id = SharedResources.id
-    GROUP BY ${this.table}.id`
+    GROUP BY ${this.table}.id`,
     );
 
     return rows.map((row) => {
-    const { resource_names, ...eventData } = row;
-    
-    return {
-      ...eventData,
-      resources: resource_names ? resource_names.split("||") : []
-    };
-  });
+      const { resource_names, ...eventData } = row;
+
+      return {
+        ...eventData,
+        resources: resource_names ? resource_names.split("||") : [],
+      };
+    });
   }
 
   async create(data) {
@@ -44,18 +44,10 @@ class Event extends AbstractRepository {
         data.status,
         data.creator_id,
         data.group_id || null,
-      ]
+      ],
     );
 
     return this.findById(result.insertId);
-  }
-
-  async findById(id) {
-    const [rows] = await this.database.query(
-      `SELECT * FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-    return rows[0];
   }
 
   async update(id, updates) {
@@ -66,19 +58,10 @@ class Event extends AbstractRepository {
 
     await this.database.query(
       `UPDATE ${this.table} SET ${fields}, updated_at = NOW() WHERE id = ?`,
-      [...values, id]
+      [...values, id],
     );
 
     return this.findById(id);
-  }
-
-  async delete(id) {
-    const [rows] = await this.database.query(
-      `DELETE FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-
-    return rows;
   }
 }
 

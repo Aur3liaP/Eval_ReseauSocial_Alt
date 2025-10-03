@@ -22,7 +22,7 @@ const allNotification = async (req, res) => {
     const filteredNotifications = await Notification.findAll(
       filters,
       parseInt(limit),
-      offset
+      offset,
     );
 
     res.status(200).json({

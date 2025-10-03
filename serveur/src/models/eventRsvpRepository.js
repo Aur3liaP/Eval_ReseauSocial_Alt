@@ -9,18 +9,10 @@ class Event extends AbstractRepository {
     const [result] = await this.database.query(
       `INSERT INTO ${this.table} (status, response_date, notes, event_id, user_id)
         VALUES (?, NOW(), ?, ?, ?)`,
-      [data.status, data.notes || null, eventId, data.user_id]
+      [data.status, data.notes || null, eventId, data.user_id],
     );
 
     return this.findById(result.insertId);
-  }
-
-  async findById(id) {
-    const [rows] = await this.database.query(
-      `SELECT * FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-    return rows[0];
   }
 
   async findByEventAndUser(eventId, userId) {
@@ -35,7 +27,7 @@ class Event extends AbstractRepository {
       users ON ${this.table}.user_id = users.id
     WHERE
       ${this.table}.event_id = ? AND ${this.table}.user_id = ?`,
-      [eventId, userId]
+      [eventId, userId],
     );
     return rows[0];
   }
@@ -48,18 +40,10 @@ class Event extends AbstractRepository {
 
     await this.database.query(
       `UPDATE ${this.table} SET ${fields}, event_id = ?, updated_at = NOW() WHERE id = ?`,
-      [...values, eventId, id]
+      [...values, eventId, id],
     );
 
     return this.findById(id);
-  }
-
-  async delete(id) {
-    const [rows] = await this.database.query(
-      `DELETE FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-    return rows;
   }
 }
 

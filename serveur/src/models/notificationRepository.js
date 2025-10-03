@@ -62,18 +62,9 @@ class Notification extends AbstractRepository {
 
   async countUnread() {
     const [rows] = await this.database.query(
-      `SELECT COUNT(*) as unread FROM ${this.table} WHERE \`read\` = 0`
+      `SELECT COUNT(*) as unread FROM ${this.table} WHERE \`read\` = 0`,
     );
     return rows[0].unread;
-  }
-
-  async findById(id) {
-    const [rows] = await this.database.query(
-      `SELECT id, type, title, content, priority, \`read\`, created_at FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-
-    return rows[0];
   }
 
   async create(data) {
@@ -91,7 +82,7 @@ class Notification extends AbstractRepository {
         data.expires_at || null,
         data.action_url || null,
         data.metadata || null,
-      ]
+      ],
     );
 
     return { result };
@@ -102,18 +93,9 @@ class Notification extends AbstractRepository {
     const now = new Date();
     await this.database.query(
       `UPDATE ${this.table} SET \`read\` = 1, read_at = ? WHERE id = ?`,
-      [now, id]
+      [now, id],
     );
     return this.findById(id);
-  }
-
-  async delete(id) {
-    const [rows] = await this.database.query(
-      `DELETE FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-
-    return rows;
   }
 }
 

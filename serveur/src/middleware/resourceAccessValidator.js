@@ -5,14 +5,14 @@ const resourceAccessValidator = [
     .notEmpty()
     .isInt({ min: 1 })
     .withMessage(
-      "L'ID de l'utilisateur est obligatoire et doit être un entier positif"
+      "L'ID de l'utilisateur est obligatoire et doit être un entier positif",
     ),
 
   body("access_type")
     .notEmpty()
     .isIn(["view", "edit", "admin"])
     .withMessage(
-      "Le type d'accès est obligatoire et doit être 'view', 'edit' ou 'admin'"
+      "Le type d'accès est obligatoire et doit être 'view', 'edit' ou 'admin'",
     ),
 
   body("expires_at")
@@ -20,14 +20,14 @@ const resourceAccessValidator = [
     .isISO8601()
     .toDate()
     .withMessage(
-      "La date d'expiration doit être une date valide au format ISO 8601"
+      "La date d'expiration doit être une date valide au format ISO 8601",
     ),
 
   body("granted_by_id")
     .notEmpty()
     .isInt({ min: 1 })
     .withMessage(
-      "L'ID de l'utilisateur qui accorde l'accès est obligatoire et doit être un entier positif"
+      "L'ID de l'utilisateur qui accorde l'accès est obligatoire et doit être un entier positif",
     ),
 
   (req, res, next) => {

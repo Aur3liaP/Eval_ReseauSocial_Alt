@@ -5,11 +5,6 @@ class Resource extends AbstractRepository {
     super({ table: "SharedResources" });
   }
 
-  async findAll() {
-    const [rows] = await this.database.query(`SELECT * FROM ${this.table}`);
-    return rows;
-  }
-
   async create(data) {
     const [result] = await this.database.query(
       `INSERT INTO ${this.table} (title, description, resource_type, path, mime_type, size, is_public, creator_id, parent_id, metadata)
@@ -25,7 +20,7 @@ class Resource extends AbstractRepository {
         data.creator_id,
         data.parent_id || null,
         data.metadata ? JSON.stringify(data.metadata) : null,
-      ]
+      ],
     );
 
     return this.findById(result.insertId);
@@ -40,7 +35,7 @@ class Resource extends AbstractRepository {
       JOIN
       users ON ${this.table}.creator_id = users.id
        WHERE ${this.table}.id = ?`,
-      [id]
+      [id],
     );
     return rows[0];
   }
@@ -53,19 +48,10 @@ class Resource extends AbstractRepository {
 
     await this.database.query(
       `UPDATE ${this.table} SET ${fields}, updated_at = NOW() WHERE id = ?`,
-      [...values, id]
+      [...values, id],
     );
 
     return this.findById(id);
-  }
-
-  async delete(id) {
-    const [rows] = await this.database.query(
-      `DELETE FROM ${this.table} WHERE id = ?`,
-      [id]
-    );
-
-    return rows;
   }
 }
 

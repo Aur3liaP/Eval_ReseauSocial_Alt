@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "corde": "prettier --write \"./src/**/*.{js,jsx,css}\""
+    "corde": "prettier --write \"./src/**/*.{ts,tsx,css}\""
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",
