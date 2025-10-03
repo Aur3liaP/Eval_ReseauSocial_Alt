@@ -4,7 +4,7 @@
  * @returns Date au format 2024-12-15
  */
 export function extractDate(isoString: string): string {
-  return isoString.split('T')[0];
+  return isoString.split("T")[0];
 }
 
 /**

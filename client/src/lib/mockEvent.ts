@@ -15,7 +15,7 @@ export const mockEvents: Event[] = [
     current_participants: 22,
     status: "UPCOMING",
     creator_id: 1,
-    resources: ['Doc_technique_a.pdf', 'Images']
+    resources: ["Doc_technique_a.pdf", "Images"],
   },
   {
     id: 2,
@@ -31,6 +31,6 @@ export const mockEvents: Event[] = [
     current_participants: 8,
     status: "ONGOING",
     creator_id: 2,
-    resources: ['Doc_technique_b.pdf', 'Images']
-  }
+    resources: ["Doc_technique_b.pdf", "Images"],
+  },
 ];

@@ -21,7 +21,7 @@ function Resources() {
   const [resources, setResources] = useState<Resource[]>(mockResources);
   const [currentFolder, setCurrentFolder] = useState<number | null>(null);
   const [selectedResource, setSelectedResource] = useState<Resource | null>(
-    null
+    null,
   );
   // Settings
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
@@ -31,12 +31,12 @@ function Resources() {
   const [showPropertiesModal, setShowPropertiesModal] = useState(false);
   // Renommer le titre via settings
   const [editingResourceId, setEditingResourceId] = useState<number | null>(
-    null
+    null,
   );
   const [editingTitle, setEditingTitle] = useState("");
 
   const visibleResources = resources.filter(
-    (r) => r.parent_id === currentFolder
+    (r) => r.parent_id === currentFolder,
   );
 
   const goBack = () => {
@@ -80,8 +80,8 @@ function Resources() {
     if (editingTitle.trim()) {
       setResources((prev) =>
         prev.map((r) =>
-          r.id === resourceId ? { ...r, title: editingTitle.trim() } : r
-        )
+          r.id === resourceId ? { ...r, title: editingTitle.trim() } : r,
+        ),
       );
     }
     setEditingResourceId(null);
@@ -252,7 +252,7 @@ function Resources() {
                     }}
                     className="p-1 hover:bg-gray-100 rounded transition-colors"
                   >
-                    <SettingsMenuSVG/>
+                    <SettingsMenuSVG />
                   </button>
                 </div>
 
@@ -262,14 +262,14 @@ function Resources() {
                     className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50"
                   >
                     <button className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2">
-                      <DownloadResourceSVG/>
+                      <DownloadResourceSVG />
                       Download
                     </button>
                     <button
                       onClick={() => startRenaming(res)}
                       className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                     >
-                      <RenameResourceSVG/>
+                      <RenameResourceSVG />
                       Rename
                     </button>
                     <button
@@ -279,11 +279,11 @@ function Resources() {
                       }}
                       className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
                     >
-                      <SettingsResourceSVG/>
+                      <SettingsResourceSVG />
                       Properties
                     </button>
                     <button className="w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100 flex items-center gap-2">
-                      <DeletingResourceSVG/>
+                      <DeletingResourceSVG />
                       Delete
                     </button>
                   </div>

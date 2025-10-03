@@ -16,7 +16,7 @@ export function EventProvider({ children }: EventProviderProps) {
   // GET
   const { data, error, isLoading, mutate } = useSWR<EventsApiResponse>(
     eventRoute,
-    fetcher
+    fetcher,
   );
 
   const events = (Array.isArray(data) ? data : data?.data || mockEvents).map(
@@ -26,11 +26,11 @@ export function EventProvider({ children }: EventProviderProps) {
       end_date: extractDate(event.end_date),
       start_time: extractTime(event.start_date),
       end_time: extractTime(event.end_date),
-    })
+    }),
   );
   const total = Array.isArray(data)
     ? data.length
-    : data?.total ?? mockEvents.length;
+    : (data?.total ?? mockEvents.length);
   const isError = !!error;
 
   // POST
@@ -66,7 +66,7 @@ export function EventProvider({ children }: EventProviderProps) {
     userId: number,
     eventId: number,
     status: "attending" | "maybe" | "declined",
-    notes?: string
+    notes?: string,
   ) => {
     try {
       await fetch(`${eventRoute}/${eventId}/rsvps`, {

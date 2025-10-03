@@ -14,7 +14,7 @@ export const mockResources: Resource[] = [
     parent_id: null,
     metadata: null,
     created_at: "2025-09-30T13:46:02.000Z",
-    updated_at: "2025-09-30T13:46:02.000Z"
+    updated_at: "2025-09-30T13:46:02.000Z",
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ export const mockResources: Resource[] = [
     parent_id: null,
     metadata: null,
     created_at: "2025-09-30T13:46:02.000Z",
-    updated_at: "2025-09-30T13:46:02.000Z"
+    updated_at: "2025-09-30T13:46:02.000Z",
   },
   {
     id: 3,
@@ -44,6 +44,6 @@ export const mockResources: Resource[] = [
     parent_id: 2,
     metadata: null,
     created_at: "2025-10-01T11:55:50.000Z",
-    updated_at: "2025-10-01T11:55:50.000Z"
-  }
+    updated_at: "2025-10-01T11:55:50.000Z",
+  },
 ];

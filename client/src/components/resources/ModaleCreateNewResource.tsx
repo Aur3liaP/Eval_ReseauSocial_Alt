@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 interface ModaleCreateNewResourceProps {
-  onClose: () => void; 
+  onClose: () => void;
 }
 
 /**
@@ -14,7 +14,9 @@ interface ModaleCreateNewResourceProps {
  * />
  */
 
-export default function ModaleCreateNewResource({onClose} : ModaleCreateNewResourceProps) {
+export default function ModaleCreateNewResource({
+  onClose,
+}: ModaleCreateNewResourceProps) {
   const [type, setType] = useState<"folder" | "file">("folder");
   const [visibility, setVisibility] = useState<"private" | "public">("private");
 
@@ -24,7 +26,6 @@ export default function ModaleCreateNewResource({onClose} : ModaleCreateNewResou
         <div className="bg-white rounded-lg p-6 w-96">
           <h3 className="text-lg font-semibold mb-4">Create New Resource</h3>
           <form className="space-y-4">
-            
             {/* --Type-- */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -97,10 +98,9 @@ export default function ModaleCreateNewResource({onClose} : ModaleCreateNewResou
                 type="text"
                 id="name"
                 className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder={`${type === "folder"
-                    ? "Enter folder name"
-                    : "Enter file name"
-                    }`}
+                placeholder={`${
+                  type === "folder" ? "Enter folder name" : "Enter file name"
+                }`}
                 value=""
               />
             </div>

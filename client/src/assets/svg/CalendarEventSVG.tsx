@@ -1,7 +1,6 @@
 type CalendarEventSVGProps = {
-  color?: 'black' | 'green' | 'red' | 'blue' | string;
+  color?: "black" | "green" | "red" | "blue" | string;
 };
-
 
 /**
  * CalendarEventSVG - Composant SVG d'un événement calendrier
@@ -10,8 +9,10 @@ type CalendarEventSVGProps = {
  * @example
  * <CalendarEventSVG color="green" />
  */
-export default function CalendarEventSVG({color = "black"}: CalendarEventSVGProps) {
-  const colorClass = color === 'black' ? 'text-black' : `text-${color}-600`;
+export default function CalendarEventSVG({
+  color = "black",
+}: CalendarEventSVGProps) {
+  const colorClass = color === "black" ? "text-black" : `text-${color}-600`;
   return (
     <>
       <svg

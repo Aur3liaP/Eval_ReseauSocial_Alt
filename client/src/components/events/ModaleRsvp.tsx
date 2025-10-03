@@ -8,7 +8,7 @@ interface ModaleRsvpProps {
   onRsvp: (
     eventId: number,
     status: "attending" | "maybe" | "declined",
-    notes?: string
+    notes?: string,
   ) => void;
   userId: number;
 }

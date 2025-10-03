@@ -12,15 +12,15 @@ export interface EventContextType {
   addEvent: (eventData: Partial<Event>) => Promise<void>;
   updateEvent: (id: number, eventData: Partial<Event>) => Promise<void>;
   addRsvp: (
-    userId : number,
+    userId: number,
     eventId: number,
     status: "attending" | "maybe" | "declined",
-    notes?: string
+    notes?: string,
   ) => Promise<void>;
   getRsvp: (eventId: number, userId: number) => Promise<EventRsvp | null>;
   mutateEvents: KeyedMutator<EventsApiResponse>;
 }
 
 export const EventContext = createContext<EventContextType | undefined>(
-  undefined
+  undefined,
 );

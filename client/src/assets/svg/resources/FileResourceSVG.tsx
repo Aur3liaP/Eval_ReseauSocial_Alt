@@ -1,6 +1,5 @@
-
 type FileResourceSVGProps = {
-  color?: 'black' | 'green' | 'red' | 'blue' | string;
+  color?: "black" | "green" | "red" | "blue" | string;
 };
 
 /**
@@ -11,11 +10,12 @@ type FileResourceSVGProps = {
  * <FileResourceSVG color="green" />
  */
 
-export default function FileResourceSVG({color = "black"}: FileResourceSVGProps) {
-  const colorClass = color === 'black' ? 'text-black' : `text-${color}-600`;
+export default function FileResourceSVG({
+  color = "black",
+}: FileResourceSVGProps) {
+  const colorClass = color === "black" ? "text-black" : `text-${color}-600`;
   return (
     <>
-      
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -31,7 +31,6 @@ export default function FileResourceSVG({color = "black"}: FileResourceSVGProps)
         <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
         <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
       </svg>
-      
     </>
   );
 }

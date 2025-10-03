@@ -20,7 +20,7 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
   // GET
   const { data, error, isLoading, mutate } = useSWR<NotificationsApiResponse>(
     notificationRoute,
-    fetcher
+    fetcher,
   );
 
   const notifications = data?.data || mockNotificationsData;
@@ -46,8 +46,8 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
         .map((n) => n.id);
       await Promise.all(
         unreadIds.map((id) =>
-          fetch(`${notificationRoute}/${id}/read`, { method: "PUT" })
-        )
+          fetch(`${notificationRoute}/${id}/read`, { method: "PUT" }),
+        ),
       );
       await mutate();
     } catch {

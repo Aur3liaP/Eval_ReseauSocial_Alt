@@ -44,7 +44,7 @@ function Events() {
   const handleRsvpAction = async (
     eventId: number,
     status: "attending" | "maybe" | "declined",
-    notes?: string
+    notes?: string,
   ) => {
     try {
       await addRsvp(currentUserId, eventId, status, notes);

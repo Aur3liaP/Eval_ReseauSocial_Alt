@@ -17,10 +17,8 @@ function App() {
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
       <div className="container mx-auto p-6">
         {activeTab === "resources" && <Resources />}
-        
-        <EventProvider>
-        {activeTab === "events" && <Events />}
-        </EventProvider>
+
+        <EventProvider>{activeTab === "events" && <Events />}</EventProvider>
 
         <NotificationProvider>
           {activeTab === "notifications" && <Notifications />}

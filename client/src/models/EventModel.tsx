@@ -14,7 +14,7 @@ export interface Event {
   status: "UPCOMING" | "ONGOING" | "COMPLETED" | "CANCELLED";
   creator_id: number;
   group_id?: number;
-  resources : string[];
+  resources: string[];
 }
 
 export interface EventsApiResponse {

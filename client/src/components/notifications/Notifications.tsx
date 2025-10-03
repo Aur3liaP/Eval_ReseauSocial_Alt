@@ -95,7 +95,7 @@ function Notifications() {
                       <div className="flex items-center gap-3">
                         <span
                           className={`text-xs px-2 py-1 rounded-full ${GetPriorityNotifications(
-                            notif.priority
+                            notif.priority,
                           )}`}
                         >
                           {notif.priority} priority

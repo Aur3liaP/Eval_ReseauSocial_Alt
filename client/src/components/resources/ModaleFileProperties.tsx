@@ -19,9 +19,14 @@ interface ModaleFilePropertiesProps {
  * />
  */
 
-export default function ModaleFileProperties({ resource, onClose }: ModaleFilePropertiesProps) {
-  const [visibility, setVisibility] = useState<"private" | "public">(resource.is_public === 1 ? "public" : "private");
- 
+export default function ModaleFileProperties({
+  resource,
+  onClose,
+}: ModaleFilePropertiesProps) {
+  const [visibility, setVisibility] = useState<"private" | "public">(
+    resource.is_public === 1 ? "public" : "private",
+  );
+
   const [author, setAuthor] = useState(resource.creator_id.toString());
   const [description, setDescription] = useState(resource.description);
 
@@ -31,7 +36,7 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
     setAuthor(resource.creator_id.toString());
   }, [resource]);
 
-  console.log(resource); 
+  console.log(resource);
 
   const saveProperties = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +56,6 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
         <div className="bg-white rounded-lg p-6 w-96">
           <h3 className="text-lg font-semibold mb-4">File Properties</h3>
           <form onSubmit={saveProperties} className="space-y-4">
-
             <div>
               <label className="block text-sm font-medium text-gray-700">
                 Visibility
@@ -69,7 +73,7 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
                   Private
                 </button>
                 <button
-                type="button"
+                  type="button"
                   onClick={() => setVisibility("public")}
                   className={`px-3 py-2 rounded ${
                     visibility === "public"
@@ -82,9 +86,11 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
               </div>
             </div>
 
-
             <div>
-              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="description"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Description
               </label>
               <textarea
@@ -96,7 +102,10 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
               />
             </div>
             <div>
-              <label htmlFor="author" className="block text-sm font-medium text-gray-700">
+              <label
+                htmlFor="author"
+                className="block text-sm font-medium text-gray-700"
+              >
                 Author
               </label>
               <input
@@ -110,10 +119,17 @@ export default function ModaleFileProperties({ resource, onClose }: ModaleFilePr
               />
             </div>
             <div className="mt-6 flex justify-end space-x-3">
-              <button onClick={onClose} type="button" className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">
+              <button
+                onClick={onClose}
+                type="button"
+                className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800"
+              >
                 Cancel
               </button>
-              <button type="submit" className="px-4 py-2 text-sm text-white bg-blue-600 rounded hover:bg-blue-700">
+              <button
+                type="submit"
+                className="px-4 py-2 text-sm text-white bg-blue-600 rounded hover:bg-blue-700"
+              >
                 Save Changes
               </button>
             </div>
